@@ -1,0 +1,364 @@
+{
+  "rooms": [
+    {
+      "id": "R1",
+      "name": "Auditorium",
+      "capacity": 120
+    },
+    {
+      "id": "R2",
+      "name": "Hall A",
+      "capacity": 90
+    },
+    {
+      "id": "R3",
+      "name": "Hall B",
+      "capacity": 60
+    },
+    {
+      "id": "R4",
+      "name": "Workshop",
+      "capacity": 40
+    }
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "speakers": [
+    {
+      "id": "P01",
+      "name": "Speaker 1",
+      "availableSlots": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Speaker 2",
+      "availableSlots": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Speaker 3",
+      "availableSlots": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "Speaker 4",
+      "availableSlots": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "Speaker 5",
+      "availableSlots": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "Speaker 6",
+      "availableSlots": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Speaker 7",
+      "availableSlots": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "Speaker 8",
+      "availableSlots": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "Speaker 9",
+      "availableSlots": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "Speaker 10",
+      "availableSlots": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "P11",
+      "name": "Speaker 11",
+      "availableSlots": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "P12",
+      "name": "Speaker 12",
+      "availableSlots": [
+        3,
+        6
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "S01",
+      "title": "Reliable AI Systems — Foundations",
+      "speakerId": "P01",
+      "attendance": 105,
+      "preferredSlot": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "S02",
+      "title": "Cloud Architecture — Foundations",
+      "speakerId": "P02",
+      "attendance": 71,
+      "preferredSlot": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "S03",
+      "title": "Data Engineering — Foundations",
+      "speakerId": "P03",
+      "attendance": 47,
+      "preferredSlot": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "S04",
+      "title": "Secure Software — Foundations",
+      "speakerId": "P04",
+      "attendance": 31,
+      "preferredSlot": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "S05",
+      "title": "Human-Centred Design — Foundations",
+      "speakerId": "P05",
+      "attendance": 104,
+      "preferredSlot": 2,
+      "prerequisites": [
+        "S01"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Applied Machine Learning — Foundations",
+      "speakerId": "P06",
+      "attendance": 70,
+      "preferredSlot": 2,
+      "prerequisites": [
+        "S02"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Developer Productivity — Foundations",
+      "speakerId": "P07",
+      "attendance": 46,
+      "preferredSlot": 2,
+      "prerequisites": [
+        "S03"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Distributed Systems — Foundations",
+      "speakerId": "P08",
+      "attendance": 30,
+      "preferredSlot": 2,
+      "prerequisites": [
+        "S04"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Responsible AI — Foundations",
+      "speakerId": "P09",
+      "attendance": 103,
+      "preferredSlot": 3,
+      "prerequisites": [
+        "S05"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Observability — Foundations",
+      "speakerId": "P10",
+      "attendance": 78,
+      "preferredSlot": 3,
+      "prerequisites": [
+        "S06"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Product Engineering — Foundations",
+      "speakerId": "P11",
+      "attendance": 45,
+      "preferredSlot": 3,
+      "prerequisites": [
+        "S07"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Future of Computing — Foundations",
+      "speakerId": "P12",
+      "attendance": 29,
+      "preferredSlot": 3,
+      "prerequisites": [
+        "S08"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Reliable AI Systems — Advanced",
+      "speakerId": "P01",
+      "attendance": 102,
+      "preferredSlot": 4,
+      "prerequisites": [
+        "S09"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Cloud Architecture — Advanced",
+      "speakerId": "P02",
+      "attendance": 77,
+      "preferredSlot": 4,
+      "prerequisites": [
+        "S10"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Data Engineering — Advanced",
+      "speakerId": "P03",
+      "attendance": 44,
+      "preferredSlot": 4,
+      "prerequisites": [
+        "S11"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Secure Software — Advanced",
+      "speakerId": "P04",
+      "attendance": 28,
+      "preferredSlot": 4,
+      "prerequisites": [
+        "S12"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Human-Centred Design — Advanced",
+      "speakerId": "P05",
+      "attendance": 101,
+      "preferredSlot": 5,
+      "prerequisites": [
+        "S13"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Applied Machine Learning — Advanced",
+      "speakerId": "P06",
+      "attendance": 76,
+      "preferredSlot": 5,
+      "prerequisites": [
+        "S14"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Developer Productivity — Advanced",
+      "speakerId": "P07",
+      "attendance": 52,
+      "preferredSlot": 5,
+      "prerequisites": [
+        "S15"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "Distributed Systems — Advanced",
+      "speakerId": "P08",
+      "attendance": 27,
+      "preferredSlot": 5,
+      "prerequisites": [
+        "S16"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "Responsible AI — Advanced",
+      "speakerId": "P09",
+      "attendance": 100,
+      "preferredSlot": 6,
+      "prerequisites": [
+        "S17"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "Observability — Advanced",
+      "speakerId": "P10",
+      "attendance": 75,
+      "preferredSlot": 6,
+      "prerequisites": [
+        "S18"
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "Product Engineering — Advanced",
+      "speakerId": "P11",
+      "attendance": 51,
+      "preferredSlot": 6,
+      "prerequisites": [
+        "S19"
+      ]
+    },
+    {
+      "id": "S24",
+      "title": "Future of Computing — Advanced",
+      "speakerId": "P12",
+      "attendance": 26,
+      "preferredSlot": 6,
+      "prerequisites": [
+        "S20"
+      ]
+    }
+  ]
+}
