@@ -1,0 +1,29 @@
+name: Node.js scheduler validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run scheduler test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Report runtime versions
+        run: |
+          node --version
+          npm --version
+      - name: Run scheduler tests
+        run: node test.js
