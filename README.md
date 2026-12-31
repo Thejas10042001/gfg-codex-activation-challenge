@@ -31,6 +31,9 @@ Requires Node.js only; no third-party packages:
 
 The runner prints individual test outcomes and a summary.
 
+## Automated CI
+GitHub Actions runs `node test.js` on Node.js 20 for pushes and pull requests to `main`. The workflow is defined in `.github/workflows/node-test.yml`.
+
 ## Validation and reproducibility
 The independent validator checks missing/duplicate sessions, room collisions, speaker clashes, capacity, availability and prerequisite ordering. The suite contains 20 targeted checks, including impossible and boundary inputs, and 100 deterministic randomized cases using seed 20261231.
 
