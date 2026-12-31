@@ -42,6 +42,10 @@ The suite checks dataset dimensions and unique IDs, both schedulers, missing/dup
 
 The final rerun passed all 21 test cases, including all 100 randomized cases.
 
+## Automated GitHub Actions validation
+
+A GitHub Actions workflow is committed at `.github/workflows/node-test.yml`. It runs on pushes and pull requests targeting `main`, and can also be started manually. The workflow provisions Node.js 20 on an Ubuntu runner, prints the Node.js and npm versions, and executes `node test.js`. The workflow file is published, but no run result was available at the time this report was updated; therefore CI execution is **pending/unverified**.
+
 ## Local environment activation status
 
 | Check | Status |
