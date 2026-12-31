@@ -1,0 +1,26 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {makeDataset,validateInput,validateSchedule,greedySchedule,mrvBacktrackingSchedule}=require("./scheduler");
+const base=makeDataset(),tests=[];function test(name,fn){tests.push({name,fn});}
+test("dataset dimensions",()=>{assert.equal(base.sessions.length,24);assert.equal(base.speakers.length,12);assert.equal(base.rooms.length,4);assert.equal(base.slots.length,6);});
+test("unique identifiers",()=>{for(const a of [base.sessions,base.speakers,base.rooms])assert.equal(new Set(a.map(x=>x.id)).size,a.length);});
+test("greedy feasible",()=>assert.equal(validateSchedule(base,greedySchedule(base).schedule).feasible,true));
+test("MRV feasible",()=>assert.equal(validateSchedule(base,mrvBacktrackingSchedule(base).schedule).feasible,true));
+test("missing session",()=>assert.match(validateSchedule(base,greedySchedule(base).schedule.slice(1)).errors.join(" "),/Missing session/));
+test("duplicate session",()=>{const s=greedySchedule(base).schedule;s.push({...s[0]});assert.match(validateSchedule(base,s).errors.join(" "),/Duplicated session/);});
+test("room collision",()=>{const s=greedySchedule(base).schedule;s[1]={...s[1],slot:s[0].slot,roomId:s[0].roomId};assert.match(validateSchedule(base,s).errors.join(" "),/Room collision/);});
+test("speaker clash",()=>{const s=greedySchedule(base).schedule,a=s[0],b=s.find(x=>x.sessionId==="S13");b.slot=a.slot;assert.match(validateSchedule(base,s).errors.join(" "),/Speaker clash/);});
+test("capacity violation",()=>{const s=greedySchedule(base).schedule;s.find(x=>x.sessionId==="S01").roomId="R4";assert.match(validateSchedule(base,s).errors.join(" "),/Capacity violation/);});
+test("unavailable speaker",()=>{const d=structuredClone(base);d.speakers.find(x=>x.id===d.sessions[0].speakerId).availableSlots=[6];const s=greedySchedule(base).schedule;s[0].slot=1;assert.match(validateSchedule(d,s).errors.join(" "),/Unavailable speaker/);});
+test("prerequisite order",()=>{const s=greedySchedule(base).schedule,a=s.find(x=>x.sessionId==="S05"),p=s.find(x=>x.sessionId==="S01");a.slot=p.slot;assert.match(validateSchedule(base,s).errors.join(" "),/Prerequisite ordering violation/);});
+test("unknown prerequisite",()=>{const d=structuredClone(base);d.sessions[0].prerequisites=["NOPE"];assert.ok(validateInput(d).some(x=>/Unknown prerequisite/.test(x)));});
+test("cycle",()=>{const d=structuredClone(base);d.sessions[0].prerequisites=["S05"];assert.ok(validateInput(d).some(x=>/cycle/.test(x)));});
+test("impossible attendance",()=>{const d=structuredClone(base);d.sessions[0].attendance=9999;assert.ok(greedySchedule(d).validationErrors.length);assert.ok(mrvBacktrackingSchedule(d).validationErrors.length);});
+test("zero attendance boundary",()=>{const d=structuredClone(base);d.sessions[0].attendance=0;assert.equal(validateInput(d).length,0);});
+test("duplicate room id",()=>{const d=structuredClone(base);d.rooms[1].id=d.rooms[0].id;assert.ok(validateInput(d).some(x=>/duplicate ids/.test(x)));});
+test("negative capacity",()=>{const d=structuredClone(base);d.rooms[0].capacity=-1;assert.ok(validateInput(d).some(x=>/Invalid capacity/.test(x)));});
+test("empty sessions",()=>{const d=structuredClone(base);d.sessions=[];assert.equal(validateInput(d).length,0);assert.equal(validateSchedule(d,[]).feasible,true);});
+test("invalid preferred slot",()=>{const d=structuredClone(base);d.sessions[0].preferredSlot=99;assert.ok(validateInput(d).some(x=>/Invalid preferred slot/.test(x)));});
+test("unknown speaker",()=>{const d=structuredClone(base);d.sessions[0].speakerId="UNKNOWN";assert.ok(validateInput(d).some(x=>/Unknown speaker/.test(x)));});
+test("100 seeded randomized cases",()=>{let seed=20261231;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};for(let i=0;i<100;i++){const d=structuredClone(base);for(const s of d.sessions){s.preferredSlot=1+Math.floor(rand()*6);s.attendance=20+Math.floor(rand()*20);}const r=mrvBacktrackingSchedule(d);assert.equal(validateSchedule(d,r.schedule).feasible,true,"case "+i);}});
+let passed=0,failed=0;for(const x of tests){try{x.fn();passed++;console.log("PASS "+x.name);}catch(e){failed++;console.log("FAIL "+x.name+": "+e.message);}}console.log("SUMMARY "+JSON.stringify({total:tests.length,passed,failed}));if(failed)process.exitCode=1;
