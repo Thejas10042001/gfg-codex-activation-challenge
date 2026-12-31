@@ -2,7 +2,7 @@
 function makeDataset(){
  const rooms=[{id:"R1",name:"Auditorium",capacity:120},{id:"R2",name:"Hall A",capacity:90},{id:"R3",name:"Hall B",capacity:60},{id:"R4",name:"Workshop",capacity:40}];
  const slots=[1,2,3,4,5,6];
- const speakers=Array.from({length:12},(_,i)=>({id:"P"+String(i+1).padStart(2,"0"),name:"Speaker "+(i+1),availableSlots:slots.filter(s=>!((i%4===0&&s===6)||(i%4===1&&s===1)))}));
+ const speakers=Array.from({length:12},(_,i)=>({id:"P"+String(i+1).padStart(2,"0"),name:"Speaker "+(i+1),availableSlots:i<4?[1,4]:(i<8?[2,5]:[3,6])}));
  const topics=["Reliable AI Systems","Cloud Architecture","Data Engineering","Secure Software","Human-Centred Design","Applied Machine Learning","Developer Productivity","Distributed Systems","Responsible AI","Observability","Product Engineering","Future of Computing"];
  const sessions=Array.from({length:24},(_,i)=>{const n=i+1;return{id:"S"+String(n).padStart(2,"0"),title:topics[i%12]+(n>12?" — Advanced":" — Foundations"),speakerId:speakers[i%12].id,attendance:[105,78,52,34][i%4]-((i*7)%9),preferredSlot:Math.floor(i/4)+1,prerequisites:n>4?["S"+String(n-4).padStart(2,"0")]:[]};});
  return{rooms,slots,speakers,sessions};
