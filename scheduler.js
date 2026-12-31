@@ -30,5 +30,28 @@ function validateSchedule(d,rows){
 function candidateRooms(d,s){return d.rooms.filter(r=>r.capacity>=s.attendance).sort((a,b)=>preferenceScore(s,1,b)-preferenceScore(s,1,a));}
 function canPlace(d,s,slot,room,rows){const p=d.speakers.find(x=>x.id===s.speakerId);if(!p||!p.availableSlots.includes(slot))return false;if(rows.some(a=>a.slot===slot&&(a.roomId===room.id||d.sessions.find(x=>x.id===a.sessionId).speakerId===s.speakerId)))return false;for(const id of s.prerequisites||[]){const a=rows.find(x=>x.sessionId===id);if(!a||a.slot>=slot)return false;}return true;}
 function greedySchedule(d){const t=Date.now(),bad=validateInput(d);if(bad.length)return{schedule:[],elapsedMs:Date.now()-t,nodes:0,validationErrors:bad};const rows=[];let nodes=0;for(const s of d.sessions){const c=[];for(const slot of d.slots)for(const room of candidateRooms(d,s)){nodes++;if(canPlace(d,s,slot,room,rows))c.push({sessionId:s.id,slot,roomId:room.id,score:preferenceScore(s,slot,room)});}c.sort((a,b)=>b.score-a.score||a.slot-b.slot||a.roomId.localeCompare(b.roomId));if(!c.length)return{schedule:rows,elapsedMs:Date.now()-t,nodes,validationErrors:["Greedy dead-end at "+s.id]};rows.push({sessionId:c[0].sessionId,slot:c[0].slot,roomId:c[0].roomId});}return{schedule:rows,elapsedMs:Date.now()-t,nodes,validationErrors:[]};}
-function mrvBacktrackingSchedule(d){const t=Date.now(),bad=validateInput(d);if(bad.length)return{schedule:[],elapsedMs:Date.now()-t,nodes:0,validationErrors:bad};const rows=[],remaining=new Set(d.sessions.map(s=>s.id));let nodes=0;function domain(s){const out=[];for(const slot of d.slots)for(const room of candidateRooms(d,s))if(canPlace(d,s,slot,room,rows))out.push({sessionId:s.id,slot,roomId:room.id,score:preferenceScore(s,slot,room)});return out.sort((a,b)=>b.score-a.score||a.slot-b.slot||a.roomId.localeCompare(b.roomId));}function search(){if(!remaining.size)return true;let chosen=null,dom=null;for(const id of remaining){const s=d.sessions.find(x=>x.id===id),x=domain(s);if(!dom||x.length<dom.length||(x.length===dom.length&&s.id<chosen.id)){chosen=s;dom=x;}if(!x.length)return false;}for(const c of dom){nodes++;rows.push({sessionId:c.sessionId,slot:c.slot,roomId:c.roomId});remaining.delete(chosen.id);let viable=true;for(const id of remaining)if(!domain(d.sessions.find(x=>x.id===id)).length){viable=false;break;}if(viable&&search())return true;remaining.add(chosen.id);rows.pop();}return false;}const ok=search();return{schedule:ok?rows.slice():[],elapsedMs:Date.now()-t,nodes,validationErrors:ok?[]:["Backtracking search found no feasible schedule."]};}
+function mrvBacktrackingSchedule(d){const t=Date.now(),bad=validateInput(d);if(bad.length)return{schedule:[],elapsedMs:Date.now()-t,nodes:0,validationErrors:bad};const rows=[],remaining=new Set(d.sessions.map(s=>s.id));let nodes=0;function domain(s){const out=[];for(const slot of d.slots)for(const room of candidateRooms(d,s))if(canPlace(d,s,slot,room,rows))out.push({sessionId:s.id,slot,roomId:room.id,score:preferenceScore(s,slot,room)});return out.sort((a,b)=>b.score-a.score||a.slot-b.slot||a.roomId.localeCompare(b.roomId));}function search(){
+ if(!remaining.size)return true;
+ let chosen=null,dom=null;
+ for(const id of remaining){
+  const s=d.sessions.find(x=>x.id===id);
+  if((s.prerequisites||[]).some(p=>remaining.has(p)))continue;
+  const x=domain(s);
+  if(!dom||x.length<dom.length||(x.length===dom.length&&s.id<chosen.id)){chosen=s;dom=x;}
+  if(!x.length)return false;
+ }
+ if(!chosen)return false;
+ for(const c of dom){
+  nodes++;rows.push({sessionId:c.sessionId,slot:c.slot,roomId:c.roomId});remaining.delete(chosen.id);
+  let viable=true;
+  for(const id of remaining){
+   const s=d.sessions.find(x=>x.id===id);
+   if((s.prerequisites||[]).some(p=>remaining.has(p)))continue;
+   if(!domain(s).length){viable=false;break;}
+  }
+  if(viable&&search())return true;
+  remaining.add(chosen.id);rows.pop();
+ }
+ return false;
+}const ok=search();return{schedule:ok?rows.slice():[],elapsedMs:Date.now()-t,nodes,validationErrors:ok?[]:["Backtracking search found no feasible schedule."]};}
 module.exports={makeDataset,validateInput,preferenceScore,validateSchedule,greedySchedule,mrvBacktrackingSchedule};
