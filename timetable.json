@@ -1,0 +1,253 @@
+{
+  "strategy": "Greedy",
+  "score": 95.93,
+  "feasible": true,
+  "timetable": [
+    {
+      "slot": 1,
+      "rooms": [
+        {
+          "roomId": "R1",
+          "roomName": "Auditorium",
+          "sessionId": "S01",
+          "title": "Reliable AI Systems — Foundations",
+          "speakerId": "P01",
+          "attendance": 105,
+          "capacity": 120
+        },
+        {
+          "roomId": "R2",
+          "roomName": "Hall A",
+          "sessionId": "S02",
+          "title": "Cloud Architecture — Foundations",
+          "speakerId": "P02",
+          "attendance": 71,
+          "capacity": 90
+        },
+        {
+          "roomId": "R3",
+          "roomName": "Hall B",
+          "sessionId": "S03",
+          "title": "Data Engineering — Foundations",
+          "speakerId": "P03",
+          "attendance": 47,
+          "capacity": 60
+        },
+        {
+          "roomId": "R4",
+          "roomName": "Workshop",
+          "sessionId": "S04",
+          "title": "Secure Software — Foundations",
+          "speakerId": "P04",
+          "attendance": 31,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "rooms": [
+        {
+          "roomId": "R1",
+          "roomName": "Auditorium",
+          "sessionId": "S05",
+          "title": "Human-Centred Design — Foundations",
+          "speakerId": "P05",
+          "attendance": 104,
+          "capacity": 120
+        },
+        {
+          "roomId": "R2",
+          "roomName": "Hall A",
+          "sessionId": "S06",
+          "title": "Applied Machine Learning — Foundations",
+          "speakerId": "P06",
+          "attendance": 70,
+          "capacity": 90
+        },
+        {
+          "roomId": "R3",
+          "roomName": "Hall B",
+          "sessionId": "S07",
+          "title": "Developer Productivity — Foundations",
+          "speakerId": "P07",
+          "attendance": 46,
+          "capacity": 60
+        },
+        {
+          "roomId": "R4",
+          "roomName": "Workshop",
+          "sessionId": "S08",
+          "title": "Distributed Systems — Foundations",
+          "speakerId": "P08",
+          "attendance": 30,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "rooms": [
+        {
+          "roomId": "R1",
+          "roomName": "Auditorium",
+          "sessionId": "S09",
+          "title": "Responsible AI — Foundations",
+          "speakerId": "P09",
+          "attendance": 103,
+          "capacity": 120
+        },
+        {
+          "roomId": "R2",
+          "roomName": "Hall A",
+          "sessionId": "S10",
+          "title": "Observability — Foundations",
+          "speakerId": "P10",
+          "attendance": 78,
+          "capacity": 90
+        },
+        {
+          "roomId": "R3",
+          "roomName": "Hall B",
+          "sessionId": "S11",
+          "title": "Product Engineering — Foundations",
+          "speakerId": "P11",
+          "attendance": 45,
+          "capacity": 60
+        },
+        {
+          "roomId": "R4",
+          "roomName": "Workshop",
+          "sessionId": "S12",
+          "title": "Future of Computing — Foundations",
+          "speakerId": "P12",
+          "attendance": 29,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "rooms": [
+        {
+          "roomId": "R1",
+          "roomName": "Auditorium",
+          "sessionId": "S13",
+          "title": "Reliable AI Systems — Advanced",
+          "speakerId": "P01",
+          "attendance": 102,
+          "capacity": 120
+        },
+        {
+          "roomId": "R2",
+          "roomName": "Hall A",
+          "sessionId": "S14",
+          "title": "Cloud Architecture — Advanced",
+          "speakerId": "P02",
+          "attendance": 77,
+          "capacity": 90
+        },
+        {
+          "roomId": "R3",
+          "roomName": "Hall B",
+          "sessionId": "S15",
+          "title": "Data Engineering — Advanced",
+          "speakerId": "P03",
+          "attendance": 44,
+          "capacity": 60
+        },
+        {
+          "roomId": "R4",
+          "roomName": "Workshop",
+          "sessionId": "S16",
+          "title": "Secure Software — Advanced",
+          "speakerId": "P04",
+          "attendance": 28,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "rooms": [
+        {
+          "roomId": "R1",
+          "roomName": "Auditorium",
+          "sessionId": "S17",
+          "title": "Human-Centred Design — Advanced",
+          "speakerId": "P05",
+          "attendance": 101,
+          "capacity": 120
+        },
+        {
+          "roomId": "R2",
+          "roomName": "Hall A",
+          "sessionId": "S18",
+          "title": "Applied Machine Learning — Advanced",
+          "speakerId": "P06",
+          "attendance": 76,
+          "capacity": 90
+        },
+        {
+          "roomId": "R3",
+          "roomName": "Hall B",
+          "sessionId": "S19",
+          "title": "Developer Productivity — Advanced",
+          "speakerId": "P07",
+          "attendance": 52,
+          "capacity": 60
+        },
+        {
+          "roomId": "R4",
+          "roomName": "Workshop",
+          "sessionId": "S20",
+          "title": "Distributed Systems — Advanced",
+          "speakerId": "P08",
+          "attendance": 27,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "rooms": [
+        {
+          "roomId": "R1",
+          "roomName": "Auditorium",
+          "sessionId": "S21",
+          "title": "Responsible AI — Advanced",
+          "speakerId": "P09",
+          "attendance": 100,
+          "capacity": 120
+        },
+        {
+          "roomId": "R2",
+          "roomName": "Hall A",
+          "sessionId": "S22",
+          "title": "Observability — Advanced",
+          "speakerId": "P10",
+          "attendance": 75,
+          "capacity": 90
+        },
+        {
+          "roomId": "R3",
+          "roomName": "Hall B",
+          "sessionId": "S23",
+          "title": "Product Engineering — Advanced",
+          "speakerId": "P11",
+          "attendance": 51,
+          "capacity": 60
+        },
+        {
+          "roomId": "R4",
+          "roomName": "Workshop",
+          "sessionId": "S24",
+          "title": "Future of Computing — Advanced",
+          "speakerId": "P12",
+          "attendance": 26,
+          "capacity": 40
+        }
+      ]
+    }
+  ]
+}
