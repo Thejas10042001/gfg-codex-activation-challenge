@@ -44,19 +44,23 @@ The final rerun passed all 21 test cases, including all 100 randomized cases.
 
 ## Automated GitHub Actions validation
 
-A GitHub Actions workflow is committed at `.github/workflows/node-test.yml`. It runs on pushes and pull requests targeting `main`, and can also be started manually. The workflow provisions Node.js 20 on an Ubuntu runner, prints the Node.js and npm versions, and executes `node test.js`. The workflow file is published, but no run result was available at the time this report was updated; therefore CI execution is **pending/unverified**.
+A GitHub Actions workflow is committed at `.github/workflows/node-test.yml`. It runs on pushes and pull requests targeting `main`, and can also be started manually. The workflow provisions Node.js 20 on an Ubuntu runner, prints the Node.js and npm versions, and executes `node test.js`. The workflow completed successfully on GitHub Actions for commit `768e4ded9a402d9841d5a0748b36beb6cd4bcbbe`. Run #3 used an Ubuntu 26.04 hosted runner, Bash shell, Node.js `v20.20.2`, npm `10.8.2`, and Git `2.56.1`. The `node test.js` step passed all 21 test cases, including the 100 seeded randomized cases. This verifies the repository on the GitHub-hosted Linux runner; it does **not** identify or verify the user's local Windows OS, shell, or installed tools. [Workflow run](https://github.com/Thejas10042001/gfg-codex-activation-challenge/actions/runs/52952605338).
 
 ## Local environment activation status
 
 | Check | Status |
 |---|---|
-| OS detection | Not verified — no access to user's local OS |
-| Shell detection | Not verified — no access to user's local terminal |
-| Node.js / npm / Git / Python versions | Not verified on user's computer |
+| GitHub runner OS | Verified: Ubuntu 26.04 (hosted runner) |
+| GitHub runner shell | Verified: Bash |
+| OS detection on user's computer | Not verified — no access to user's local OS |
+| Shell detection on user's computer | Not verified — no access to user's local terminal |
+| GitHub runner tools | Node.js 20.20.2; npm 10.8.2; Git 2.56.1 |
+| Python on GitHub runner | Not checked |
+| Node.js / npm / Git / Python on user's computer | Not verified |
 | Package installation / repository clone / server start | Not performed |
 | Project source and documentation | Published to this GitHub repository |
-| JavaScript implementation and tests | Executed in available tool runtime |
-| GitHub publication | Commit results returned for all published files |
+| JavaScript implementation and tests | Passed on GitHub Actions with Node.js 20.20.2: 21/21 tests |
+| GitHub publication | Published and verified on `main`; GitHub Actions run #3 succeeded |
 
 To verify the local toolchain without changing anything, run these read-only commands in PowerShell:
 
