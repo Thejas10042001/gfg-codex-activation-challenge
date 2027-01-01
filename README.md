@@ -37,5 +37,8 @@ GitHub Actions runs `node test.js` on Node.js 20 for pushes and pull requests to
 ## Validation and reproducibility
 The independent validator checks missing/duplicate sessions, room collisions, speaker clashes, capacity, availability and prerequisite ordering. The suite contains 20 targeted checks, including impossible and boundary inputs, and 100 deterministic randomized cases using seed 20261231.
 
+## Local evidence pack
+A small Go CLI is available in [`tools/evidence-pack`](tools/evidence-pack/README.md). It records the local OS, architecture, Go version and UTC timestamp, checks for the Codex binary and reports only non-secret version/login status, then writes a SHA-256 manifest for selected submission files and local test logs. It does not activate Codex or fabricate UI evidence.
+
 ## Limitations
 Single-day, one-slot sessions; no durations, setup/teardown, travel time, meal breaks, room equipment, track constraints or cross-day scheduling. Backtracking is exponential in the worst case. Runtime measurements depend on the execution environment. GitHub publication does not verify the submitter's local OS, shell or installed tool versions.
