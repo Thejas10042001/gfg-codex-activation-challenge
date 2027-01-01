@@ -7,7 +7,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -179,4 +178,3 @@ func main() {
 	fmt.Printf("Hashed files: %d\nManifest: %s\nMetadata: %s\n", len(files), *out, *meta)
 }
 
-var _ = errors.Is
