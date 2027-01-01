@@ -27,3 +27,19 @@ jobs:
           npm --version
       - name: Run scheduler tests
         run: node test.js
+
+  evidence-pack:
+    name: Test local evidence-pack CLI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Test evidence-pack
+        working-directory: tools/evidence-pack
+        run: |
+          go test ./...
+          go vet ./...
