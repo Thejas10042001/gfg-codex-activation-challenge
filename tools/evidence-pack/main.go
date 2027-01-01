@@ -147,7 +147,8 @@ func main() {
 	flag.Parse()
 	paths := flag.Args()
 	if len(paths) == 0 {
-		paths = []string{"README.md", "scheduler.js", "test.js", "dataset.json", "timetable.json", "VALIDATION.md", "test-logs"}
+		paths = []string{"README.md", "scheduler.js", "test.js", "dataset.json", "timetable.json", "VALIDATION.md"}
+		if _, err := os.Stat("test-logs"); err == nil { paths = append(paths, "test-logs") }
 	}
 	found, codexPath, version, login := codexEvidence()
 	e := evidence{
