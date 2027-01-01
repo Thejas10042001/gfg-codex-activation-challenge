@@ -1,13 +1,10 @@
-# Local evidence-pack
+# evidence-pack
 
-This utility collects local environment metadata and SHA-256 hashes. It does not activate Codex, change Codex authentication, or create screenshots.
+A small local Go CLI for collecting non-secret environment evidence and file-integrity hashes. It does not activate Codex and does not create or alter screenshots.
 
-## Requirements
+## Requirements and execution
 
-- Go 1.20 or later.
-- Run from the repository root.
-
-## Run
+Requires Go 1.20+. From the repository root in PowerShell:
 
 ```powershell
 go version
@@ -16,37 +13,31 @@ go test ./...
 go run . -- ..\..\README.md ..\..\scheduler.js ..\..\test.js ..\..\dataset.json ..\..\timetable.json ..\..\VALIDATION.md
 ```
 
-The command creates `evidence-pack.json` and `SHA256SUMS` in `tools/evidence-pack`. To include actual local test logs, add their file or directory paths after the `--` separator, for example:
+To include existing test logs and the genuine screenshot, add their real paths after the submission files:
 
 ```powershell
-go run . -- ..\..\README.md ..\..\scheduler.js ..\..\test.js ..\..\dataset.json ..\..\timetable.json ..\..\VALIDATION.md ..\..\test-logs
+go run . -- ..\..\README.md ..\..\scheduler.js ..\..\test.js ..\..\dataset.json ..\..\timetable.json ..\..\VALIDATION.md ..\..\test-logs ..\..\codex-activation.png
 ```
 
-If no paths are supplied, it hashes the six standard submission files in the repository root and includes `test-logs` only if that directory exists. You can override output locations with `-out` and `-metadata` before `--`.
+Only include paths that exist. If no file arguments are supplied, the CLI hashes the six standard submission files in the repository root and includes `test-logs` only if that folder exists.
 
-## What it records
+## Outputs
 
-- OS, CPU architecture, Go version, and UTC timestamp.
-- Whether `codex` is on PATH.
-- `codex --version` output (first line only, capped at 160 characters).
-- A normalized Codex login state from `codex login status`. Raw login-status output is never printed or saved.
+The current working directory receives:
 
-The tool never prints tokens, environment variables, configuration files, or raw authentication output. Login status may be `unknown` if the installed CLI does not support that command or its output cannot be safely recognized.
+- `evidence-pack.json`: UTC timestamp, OS, architecture, Go version, whether Codex was found on PATH, resolved executable path, short `codex --version` output, normalized login status, and count of skipped files.
+- `SHA256SUMS`: SHA-256 digest for each included file and the metadata JSON. The manifest does not hash itself.
 
-## Integrity manifest
+Override output paths with `-out` and `-metadata` before the `--` separator.
 
-`SHA256SUMS` contains SHA-256 digests for each selected regular file plus `evidence-pack.json`. The manifest does not hash itself. Directories are traversed recursively; `.git`, `node_modules`, and symlinks are skipped. Missing explicitly supplied paths cause a non-zero exit.
+## Safety behavior
 
-## Manual Codex UI evidence
+- Resolves Codex using the operating system PATH. It runs `codex --version` and `codex login status` with five-second timeouts.
+- Prints only a short version line and a normalized status. Raw login-status output is discarded; no tokens, environment variables, or credential files are read or printed.
+- Scans selected files for common API-key, access-token, bearer-token, GitHub-token, AWS-key and private-key patterns. Files matching a pattern are omitted from the manifest. Files larger than 32 MiB are also omitted because they are not scanned. The skipped count is recorded.
+- Directories are walked recursively; `.git`, `node_modules`, and symlinks are skipped. Missing explicit paths cause an error.
+- Hashes prove file integrity, not the correctness or authenticity of file contents. Review files before sharing the output.
 
-If Avefold requires a screenshot of the actual local Codex activation:
+## Genuine Codex activation screenshot
 
-1. Open the official Codex app or the Codex CLI terminal on your own machine.
-2. Sign in using your own account through the official sign-in flow. Do not share credentials, tokens, or screenshots containing them.
-3. In the app, show the signed-in/connected state. If using the CLI, run `codex login status` and `codex --version` in a terminal.
-4. Capture the real screen using Windows Snipping Tool (`Win + Shift + S`) or the OS screenshot utility. Keep the app/terminal title and relevant status visible; do not crop or edit in a way that changes the evidence.
-5. Save the original screenshot as PNG. Inspect it for email addresses, tokens, personal chats, private repository content, or other sensitive information. If sensitive data is visible, close or redact it before taking a new screenshot; do not submit secrets.
-6. Keep the original screenshot unchanged after capture. Run evidence-pack with the screenshot path included so its hash is recorded.
-7. Upload the actual screenshot only if the updated Avefold form explicitly asks for it. Do not use generated or mock images.
-
-The utility cannot remotely activate Codex or capture the user's desktop. Its output is supporting environment and file-integrity evidence, not a substitute for UI proof.
+If Avefold requires UI proof, open Codex on your own computer, sign in using the official flow, and display its real signed-in state. Use `Win + Shift + S` on Windows to capture the actual app window or terminal showing `codex --version` and `codex login status`. Save the original PNG as `codex-activation.png`, inspect it for private information, then include its real path in the evidence-pack command. The screenshot belongs in the Avefold form's screenshot/file-upload field; it is not generated by this CLI. Never include passwords, tokens, or authentication codes.
